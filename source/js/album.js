@@ -1,5 +1,8 @@
-var imgDataPath = '/album/photos.json'; //图片名称高宽信息json文件路径
-var imgPath = 'https://cdn.jsdelivr.net/gh/HappySeashell/photos/'; //图片访问路径
+var imgDataPaths = [
+  'https://raw.githubusercontent.com/HappySeashell/photos/main/photos.json',
+  'https://cdn.jsdelivr.net/gh/HappySeashell/photos@main/photos.json'
+]; //图片名称高宽信息json文件路径（GitHub Raw 优先，jsDelivr 回退）
+var imgPath = 'https://cdn.jsdelivr.net/gh/HappySeashell/photos@main/'; //图片访问路径
 var imgMaxNum = 10; //图片显示数量
 
 var windowWidth
@@ -13,10 +16,35 @@ const photo = {
   offset: imgMaxNum,
   init() {
     var that = this;
-    $.getJSON(imgDataPath, function(data) {
+    this.loadManifest(0, function(data) {
       that.render(that.page, data);
       that.eventListen(data);
     });
+  },
+  loadManifest(index, callback) {
+    $.getJSON(imgDataPaths[index])
+      .done(callback)
+      .fail(() => {
+        const nextIndex = index + 1;
+        if (nextIndex < imgDataPaths.length) {
+          this.loadManifest(nextIndex, callback);
+          return;
+        }
+        $('#imageTab').html('<p class="album-load-error">相册清单加载失败，请稍后重试。</p>');
+        console.warn('Failed to load album manifest from all configured sources.');
+      });
+  },
+  parseItem(item) {
+    const separator = item.indexOf(' ');
+    if (separator < 1) throw new Error(`Invalid album item: ${item}`);
+    const imageSize = item.slice(0, separator).split('.');
+    const imgNameWithPattern = item.slice(separator + 1);
+    return {
+      imageX : imageSize[0],
+      imageY : imageSize[1],
+      imgNameWithPattern,
+      imgName: imgNameWithPattern.replace(/\.[^.]+$/, '')
+    };
   },
   constructHtml(options) {
     const {
@@ -28,13 +56,14 @@ const photo = {
       imgName,
       imgNameWithPattern
     } = options;
+    const imageUrl = `${imgPath}${encodeURIComponent(name)}/${encodeURIComponent(imgNameWithPattern)}`;
     const htmlEle = `<div class="card lozad" style="width:${imageWidth}px">
                   <div class="ImageInCard" style="height:${
   (imageWidth * imageY) / imageX
 }px">
-                    <a data-fancybox="gallery" href="${imgPath}${name}/${imgNameWithPattern}"
+                    <a data-fancybox="gallery" href="${imageUrl}"
                           data-caption="${imgName}" title="${imgName}">
-                            <img  class="lazyload" data-src="${imgPath}${name}/${imgNameWithPattern}"
+                            <img  class="lazyload" data-src="${imageUrl}"
                             src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
                             onload="lzld(this)"
                             lazyload="auto">
@@ -50,7 +79,6 @@ const photo = {
     if (!data.length) return;
     var imgNameWithPattern,
         imgName,
-        imageSize,
         imageX,
         imageY;
     var li = '';
@@ -66,11 +94,7 @@ const photo = {
     const [initData = {}] = data;
     const { children = [], name } = initData;
     children.slice(begin, end).forEach(item => {
-      imgNameWithPattern = item.split(' ')[1];
-      imgName = imgNameWithPattern.split('.')[0];
-      imageSize = item.split(' ')[0];
-      imageX = imageSize.split('.')[0];
-      imageY = imageSize.split('.')[1];
+      ({ imgNameWithPattern, imgName, imageX, imageY } = this.parseItem(item));
       const imgOptions = {
         imageWidth,
         imageX,
@@ -95,7 +119,6 @@ const photo = {
     const self = this;
     var imgNameWithPattern,
         imgName,
-        imageSize,
         imageX,
         imageY,
         srollH;
@@ -114,11 +137,7 @@ const photo = {
       const { children, name } = selectedData;
       let li = '';
       children.slice(begin, end).forEach(item => {
-        imgNameWithPattern = item.split(' ')[1];
-        imgName = imgNameWithPattern.split('.')[0];
-        imageSize = item.split(' ')[0];
-        imageX = imageSize.split('.')[0];
-        imageY = imageSize.split('.')[1];
+        ({ imgNameWithPattern, imgName, imageX, imageY } = self.parseItem(item));
         const imgOptions = {
           imageWidth,
           imageX,
@@ -145,11 +164,7 @@ const photo = {
         const { children, name } = shownData;
         let li = '';
         children.slice(beginnew, endnew).forEach(item => {
-          imgNameWithPattern = item.split(' ')[1];
-          imgName = imgNameWithPattern.split('.')[0];
-          imageSize = item.split(' ')[0];
-          imageX = imageSize.split('.')[0];
-          imageY = imageSize.split('.')[1];
+          ({ imgNameWithPattern, imgName, imageX, imageY } = self.parseItem(item));
           const imgOptions = {
             imageWidth,
             imageX,
