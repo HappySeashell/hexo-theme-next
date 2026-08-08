@@ -157,3 +157,27 @@ h5.post-title {
     }
 
 }
+
+.nikki-status { padding: .7em 1em; border-radius: 1em; background: var(--menu-item-bg-color); }
+.nikki-status.error { color: tomato; }
+.nikki-admin-panel, .nikki-admin-form, .nikki-admin-results { border: 2px dotted var(--btn-default-border-color); border-radius: 1em; padding: 1em; }
+.nikki-admin-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; margin-bottom: 1em; }
+.nikki-admin-grid { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(360px, 1.5fr); gap: 1em; }
+.nikki-admin-results { max-height: 760px; overflow: auto; }
+.nikki-admin-row { width: 100%; display: grid; grid-template-columns: 4em 1fr 1fr; gap: .4em; text-align: left; padding: .65em; margin-bottom: .4em; border: 0; border-radius: .6em; cursor: pointer; color: inherit; background: var(--menu-item-bg-color); }
+.nikki-admin-row small { grid-column: 2 / 4; opacity: .7; }
+.nikki-admin-row.deleted { opacity: .55; text-decoration: line-through; }
+.nikki-admin-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75em 1em; }
+.nikki-admin-form label { display: flex; flex-direction: column; font-weight: 600; }
+.nikki-admin-form input, .nikki-admin-form select, .nikki-admin-form textarea { box-sizing: border-box; width: 100%; margin: .25em 0 0; padding: .55em .75em; border: 2px solid var(--btn-default-border-color); border-radius: .7em; color: inherit; background: transparent; }
+.nikki-admin-form .nikki-check { flex-direction: row; align-items: center; }
+.nikki-admin-form .nikki-check input { width: auto; margin-right: .5em; }
+.nikki-wide { grid-column: 1 / -1; }
+.nikki-actions { display: flex; gap: .5em; }
+.btn.danger { color: tomato; }
+
+@media (max-width: 767px) {
+  .nikki-admin-grid { grid-template-columns: 1fr; }
+  .nikki-admin-form { grid-template-columns: 1fr; }
+  .nikki-wide { grid-column: auto; }
+}
