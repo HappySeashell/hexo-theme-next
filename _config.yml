@@ -14,21 +14,21 @@ cache:
   enable: true
 
 # Remove unnecessary files after hexo generate.
-minify: false
+minify: true
 
 # Define custom file paths.
 # Create your custom files in site directory `source/_data` and uncomment needed files below.
 custom_file_path:
   #head: source/_data/head.njk
   #header: source/_data/header.njk
-  #sidebar: source/_data/sidebar.njk
-  #postMeta: source/_data/post-meta.njk
-  #postBodyEnd: source/_data/post-body-end.njk
+  sidebar: source/_data/sidebar.njk
+  postMeta: source/_data/post-meta.njk
+  postBodyEnd: source/_data/post-body-end.njk
   #footer: source/_data/footer.njk
-  #bodyEnd: source/_data/body-end.njk
-  #variable: source/_data/variables.styl
-  #mixin: source/_data/mixins.styl
-  #style: source/_data/styles.styl
+  bodyEnd: source/_data/body-end.njk
+  variable: source/_data/variables.styl
+  mixin: source/_data/mixins.styl
+  style: source/_data/styles.styl
 
 
 # ---------------------------------------------------------------
@@ -36,13 +36,13 @@ custom_file_path:
 # ---------------------------------------------------------------
 
 # Schemes
-scheme: Muse
-#scheme: Mist
-#scheme: Pisces
-#scheme: Gemini
+# scheme: Muse
+scheme: Mist
+# scheme: Pisces
+# scheme: Gemini
 
 # Dark Mode
-darkmode: false
+darkmode: true
 
 
 # ---------------------------------------------------------------
@@ -50,10 +50,10 @@ darkmode: false
 # ---------------------------------------------------------------
 
 favicon:
-  small: /images/favicon-16x16-next.png
-  medium: /images/favicon-32x32-next.png
-  apple_touch_icon: /images/apple-touch-icon-next.png
-  safari_pinned_tab: /images/logo.svg
+  small: /images/favicon-16x16-nut.png
+  medium: /images/favicon-32x32-nut.png
+  apple_touch_icon: /images/apple-touch-icon-nut.png
+  safari_pinned_tab: /images/logo-nut.svg
   #android_manifest: /manifest.json
 
 # Custom Logo (Warning: Do not support scheme Mist)
@@ -82,14 +82,24 @@ creative_commons:
 # Value before `||` delimiter is the target link, value after `||` delimiter is the name of Font Awesome icon.
 # External url should start with http:// or https://
 menu:
-  #home: / || fa fa-home
-  #about: /about/ || fa fa-user
-  #tags: /tags/ || fa fa-tags
-  #categories: /categories/ || fa fa-th
-  #archives: /archives/ || fa fa-archive
-  #schedule: /schedule/ || fa fa-calendar
-  #sitemap: /sitemap.xml || fa fa-sitemap
-  #commonweal: /404/ || fa fa-heartbeat
+  home: / || fa fa-home
+  # archives: /archives/ || fa fa-archive
+  posts: 
+    default: /overview/ || fa fa-archive
+    tags: tags/ || fa fa-tags
+    timeline: timeline/ || fa fa-stream
+  # 日历: /schedule/ || fa fa-calendar
+  album: /album/ || fa fa-camera
+  服装查询: 
+    default: /tools/ || fa fa-filter
+    查询指南: /direction/ || fa fa-book
+    服装统计: /statistics/ || fa fa-chart-pie
+    服装录入: /submit/ || fa fa-heart
+    comments: /comment/ || fa fa-comments
+  shuoshuo: /shuoshuo/ || fa fa-comment
+  about: /about/ || fa fa-user
+  # sitemap: /sitemap.xml || fa fa-sitemap
+  # commonweal: /404/ || fa fa-heartbeat
 
 # Enable / Disable menu icons / item badges.
 menu_settings:
@@ -105,7 +115,7 @@ menu_settings:
 sidebar:
   # Sidebar Position.
   position: left
-  #position: right
+  # position: right
 
   # Manual define the sidebar width. If commented, will be default for:
   # Muse | Mist: 320
@@ -127,11 +137,11 @@ sidebar:
 # Sidebar Avatar
 avatar:
   # Replace the default image and set the url here.
-  url: #/images/avatar.gif
+  url: https://gravatar.zeruns.tech/avatar/cb53b7342068f879403aaa43f276a4e2
   # If true, the avatar will be dispalyed in circle.
-  rounded: false
+  rounded: true
   # If true, the avatar will be rotated with the cursor.
-  rotated: false
+  rotated: true
 
 # Posts / Categories / Tags in sidebar.
 site_state: true
@@ -180,7 +190,19 @@ toc:
   # Maximum heading depth of generated toc.
   max_depth: 6
 
+#近期文章
+recent_posts:
+# 块标题
+  title: 最近更新
+# 图标
+  icon: fa fa-history
+# 最多多少文章链接
+  max_count: 5
 
+#完整分类
+category_full:
+  enable: true
+  abstract: false
 # ---------------------------------------------------------------
 # Footer Settings
 # See: https://theme-next.js.org/docs/theme-settings/footer
@@ -191,14 +213,14 @@ language_switcher: false
 
 footer:
   # Specify the year when the site was setup. If not defined, current year will be used.
-  #since: 2021
+  since: 2021
 
   # Icon between year and copyright info.
   icon:
     # Icon name in Font Awesome. See: https://fontawesome.com/icons
     name: fa fa-heart
     # If you want to animate the icon, set it to true.
-    animated: false
+    animated: true
     # Change the color of icon, using Hex Code.
     color: "#ff0000"
 
@@ -313,8 +335,8 @@ tagcloud:
 # Google Calendar
 # Share your recent schedule to others via calendar page.
 calendar:
-  calendar_id: <required> # Your Google account E-Mail
-  api_key: <required>
+  calendar_id: dhj5vfkheuuii2bs8ggddfdslc@group.calendar.google.com # Your Google account E-Mail
+  api_key: REMOVED_LEGACY_CLIENT_VALUE
   orderBy: startTime
   showLocation: false
   offsetMax: 72 # Time Range
@@ -343,7 +365,7 @@ text_align:
 mobile_layout_economy: false
 
 # Android Chrome header panel color ($brand-bg / $headband-bg => $black-deep).
-android_chrome_color: "#222"
+android_chrome_color: "#6c599f" #default：#222
 
 # Override browsers' default behavior.
 body_scrollbar:
@@ -356,23 +378,23 @@ codeblock:
   # Code Highlight theme
   # All available themes: https://theme-next.js.org/highlight/
   theme:
-    light: default
-    dark: tomorrow-night
+    light: monokai-sublime
+    dark: monokai-sublime
   prism:
     light: prism
     dark: prism-dark
   # Add copy button on codeblock
   copy_button:
-    enable: false
+    enable: true
     # Available values: default | flat | mac
-    style:
+    style: mac
 
 back2top:
   enable: true
   # Back to top in sidebar.
   sidebar: false
   # Scroll percent label in b2t button.
-  scrollpercent: false
+  scrollpercent: true
 
 # Reading progress bar
 reading_progress:
@@ -414,7 +436,7 @@ github_banner:
 # ---------------------------------------------------------------
 
 font:
-  enable: false
+  enable: true
 
   # Uri of fonts host, e.g. https://fonts.googleapis.com (Default).
   host:
@@ -427,20 +449,20 @@ font:
   # Global font settings used for all elements inside <body>.
   global:
     external: true
-    family: Lato
+    family: EB Garamond, Noto Serif SC #default：Lato
     size:
 
   # Font settings for site title (.site-title).
   title:
     external: true
-    family:
-    size:
+    family: ZCOOL XiaoWei
+    size: 1.8
 
   # Font settings for headlines (<h1> to <h6>).
   headings:
     external: true
     family:
-    size:
+    size: 1.5
 
   # Font settings for posts (.post-body).
   posts:
@@ -502,9 +524,9 @@ math:
   every_page: false
 
   mathjax:
-    enable: false
+    enable: true
     # Available values: none | ams | all
-    tags: none
+    tags: ams
 
   katex:
     enable: false
@@ -517,7 +539,7 @@ pjax: false
 
 # FancyBox is a tool that offers a nice and elegant way to add zooming functionality for images.
 # For more information: https://fancyapps.com/fancybox/
-fancybox: false
+fancybox: true
 
 # A JavaScript library for zooming images like Medium.
 # Warning: Do not enable both `fancybox` and `mediumzoom`.
@@ -526,7 +548,7 @@ mediumzoom: false
 
 # Vanilla JavaScript plugin for lazyloading images.
 # For more information: https://apoorv.pro/lozad.js/demo/
-lazyload: false
+lazyload: true
 
 # Pangu Support
 # For more information: https://github.com/vinta/pangu.js
@@ -604,7 +626,7 @@ changyan:
 
 # LiveRe comments system
 # You can get your uid from https://livere.com/insight/myCode (General web site)
-livere_uid: # <your_uid>
+# livere_uid: MTAyMC81Mzc0OS8zMDIyMg==
 
 # Gitalk
 # For more information: https://gitalk.github.io
@@ -637,6 +659,24 @@ utterances:
 # For more information: https://posativ.org/isso/
 isso: # <data_isso>
 
+# Waline
+# For more information: https://waline.js.org, https://github.com/lizheming/waline
+waline:
+  enable: true
+  serverURL: https://blog-comment-qqxibjx8l-happyseashell.vercel.app/ # Waline server address url
+  placeholder: '就差你的评论了~'                                    # Comment box placeholder
+  avatar: 'identicon'                                                # Gravatar style
+  meta: [nick, mail, link]                                  # Custom comment header
+  pageSize: 10                                              # Pagination size
+  lang: zh-cn                                               # Language, available values: en, zh-cn
+  visitor: false                                            # Article reading statistic
+  comment_count: true                                       # If false, comment count will only be displayed in post page, not in home page
+  emoji: [
+    'https://cdn.jsdelivr.net/gh/walinejs/emojis@1.0.0/tw-emoji'
+  ]
+  requiredMeta: []                                          # Set required fields: [nick] | [nick, mail]
+  libUrl: https://cdn.jsdelivr.net/npm/@waline/client/dist/Waline.min.js   # Set custom library cdn url
+  uploadImage: false # 禁用图片上传
 
 # ---------------------------------------------------------------
 # Post Widgets & Content Sharing Services
@@ -705,7 +745,7 @@ firestore:
 # Show Views / Visitors of the website / page with busuanzi.
 # For more information: http://ibruce.info/2015/04/04/busuanzi/
 busuanzi_count:
-  enable: false
+  enable: true
   total_visitors: true
   total_visitors_icon: fa fa-user
   total_views: true
@@ -729,7 +769,7 @@ algolia_search:
 # Local Search
 # Dependencies: https://github.com/next-theme/hexo-generator-searchdb
 local_search:
-  enable: false
+  enable: true
   # If auto, trigger search by changing input.
   # If manual, trigger search by pressing enter key or search button.
   trigger: auto
@@ -805,15 +845,15 @@ tabs:
 # So, you have to install the dependency of pdf.js if you want to use pdf tag and make it available to all browsers.
 # Dependencies: https://github.com/next-theme/theme-next-pdf
 pdf:
-  enable: false
+  enable: true
   # Default height
   height: 500px
 
 # Mermaid tag
 mermaid:
-  enable: false
+  enable: true
   # Available themes: default | dark | forest | neutral
-  theme: forest
+  theme: default
 
 
 # ---------------------------------------------------------------

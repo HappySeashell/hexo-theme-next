@@ -7,14 +7,19 @@ title:
   schedule: 日程表
 menu:
   home: 首页
+  posts: 文章
   archives: 归档
   categories: 分类
+  timeline: 时间线
   tags: 标签
   about: 关于
   search: 搜索
   schedule: 日程表
   sitemap: 站点地图
   commonweal: 公益 404
+  album: 相册
+  shuoshuo: 说说
+  comments: 评论区
 sidebar:
   overview: 站点概览
   toc: 文章目录

@@ -1,0 +1,141 @@
+{# 下面是自己写的 #}
+{% block body %}
+  <div class="custom-category-all-page">
+    <div class="custom-category-all-title"> 
+      {{ _p('counter.categories', site.categories.length) }}
+    </div>
+    {%- if site.categories %}
+      {%- set categories_length = site.categories.data.length %}
+      {%- set categories = site.categories.sort('parent').data %}
+      <div class="custom-category-all">
+        {%- for category_item in categories %}
+            <ul class="custom-category-list" id="{{ category_item._id }}" parentid="{{ category_item.parent }}">
+              <li class="custom-category-list-item">
+                {# <i class="fa fa-folder" id="custom-folder-icon"></i> #}
+                {{ next_url(category_item.path, category_item.name, {title: category_item.path}) }}
+                {%- if not category_item.parent %}
+                  ({{ category_item.posts.length }})
+                {%- endif %}
+                <ul class="custom-category-list-child">
+                  {%- set posts = category_item.posts.sort('date').reverse().data %}
+                  {%- for post_item in posts %}
+                    <li class="custom-category-post-item" id="{{ post_item._id }}" catparentid="{{ category_item.parent }}" catid="{{ category_item._id }}">
+                      {# <i class="fa fa-angle-right" id="custom-file-icon"></i> #}
+                      {{ next_url(post_item.path, post_item.title, {title: post_item.path}) }}
+                      &nbsp&nbsp{{ date(post_item.date,'YYYY/M/D') }}
+                    </li>
+                  {%- endfor %}
+                </ul>
+              </li>
+            </ul>
+        {%- endfor %}  
+      </div>
+    {%- endif %}
+  </div>
+<div class="custom-chart echarts" id="custom-category-chart">
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.2.0/dist/echarts.min.js"></script>
+{# 分类排序 #}
+<script>
+  var cats = document.getElementsByClassName("custom-category-list");
+  for (var i=0;i<cats.length;i++){
+    var catid = cats[i].getAttribute("id");
+    var catparentid = cats[i].getAttribute("parentid");
+    if (catparentid){
+      var catparent = document.getElementById(catparentid);
+      catparent.appendChild(cats[i])
+    }
+  }
+  var posts = document.getElementsByClassName("custom-category-post-item");
+  for (var j=0;j<posts.length;j++){
+    var postid = posts[j].getAttribute("id");
+    var catid1 = posts[j].getAttribute("catid");
+    var catparentid1 = posts[j].getAttribute("catparentid");
+    if (catparentid1){
+      var parentposts = document.getElementById(catparentid1).firstChild.nextSibling.lastChild.previousSibling.children;
+      for (var k=0;k<parentposts.length;k++){
+        var postid1= parentposts[k].getAttribute("id");
+        if (postid1 == postid){
+          parentposts[k].parentNode.removeChild(parentposts[k]);
+        }
+      }
+    }
+  }
+</script>
+{# 文章数量统计 #}
+<script>
+  {%- set categories_length = site.categories.data.length %}
+  {%- set categories = site.categories.sort('parent').data %}
+  var dataLabels=[];
+  var chartData=[];
+  {%- for category_item in categories %}
+    dataLabels.push("{{ category_item.name }}");
+    chartData.push({value:{{ category_item.posts.length }},name:"{{ category_item.name }}"});
+  {%- endfor %} 
+  var chartDom = document.getElementById('custom-category-chart');
+  var myChart = echarts.init(chartDom, 'dark');
+  var option;
+  option = {
+      backgroundColor: '#2c343c',
+      title: {
+          text: '分类统计',
+          left: 'center',
+          top: 10,
+          textStyle: {
+              color: '#ccc'
+          }
+      },
+      tooltip: {
+          trigger: 'item'
+      },
+      legend: {
+          type: 'scroll',
+          orient: 'horizontal',
+          left: 10,
+          right: 10,
+          bottom: 10,
+          data: dataLabels,
+      },
+      textStyle : {
+              fontWeight : 'normal',
+              fontSize : 12
+      },
+      series: [
+          {
+              name: '分类',
+              type: 'pie',
+              radius: '55%',
+              center: ['50%', '50%'],
+              data: chartData.sort(function (a, b) { return a.value - b.value; }),
+              label: {
+                  color: 'rgba(255, 255, 255, 0.3)'
+              },
+              labelLine: {
+                  lineStyle: {
+                      color: 'rgba(255, 255, 255, 0.3)'
+                  },
+                  smooth: 0.2,
+                  length: 5,
+                  length2: 10
+              },
+              itemStyle: {
+                  // color: '#c23531',
+                  shadowBlur: 200,
+                  shadowColor: 'rgba(0, 0, 0, 0.5)'
+              },
+
+              animationType: 'scale',
+              animationEasing: 'elasticOut',
+              animationDelay: function (idx) {
+                  return Math.random() * 200;
+              }
+          }
+      ]
+  };
+
+  option && myChart.setOption(option);
+</script>
+{% endblock %}

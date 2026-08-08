@@ -1,0 +1,159 @@
+.btn {
+    font-weight: bold;
+    border-radius: 1em;
+    cursor: pointer;
+}
+.btn-group.tag {
+    border-radius: 1em;
+    border: 2px dotted var(--btn-default-border-color);
+    margin: 0 0 8px 8px;
+    padding: 10px 20px;
+    
+}
+div.input-group {
+    text-align:left!important;
+}
+input {
+    border-radius: 1em;
+    border: 2px solid var(--btn-default-border-color);
+    line-height: 2;
+    font-size: 0.875em;
+    margin: 0 0 8px 8px;
+    padding: 0px 10px;
+    outline:medium
+}
+input:focus {
+    border: 2px solid yellowgreen;
+}
+.btn.active {
+    background: #BBADE8;
+    
+}
+.post-title {
+    border-bottom-width: 0px !important;
+    border-radius: 1em;
+    margin-bottom: 10px !important;
+    padding-left: 10px;
+}
+h3.post-title {
+    background-color: var(--menu-item-bg-color);
+}
+h4.post-title {
+    font-size: 1.2em !important
+}
+h5.post-title {
+    font-size: 1em !important
+}
+#手饰,#手持,#特殊 {
+    padding: 0 10px 0px 10px;
+    line-height: 2;
+    display: inline-block;
+}
+
+#饰品 {
+    cursor: pointer;
+}
+#echart {
+    margin: 0 auto !important;
+}
+#echart canvas {
+    border-radius: 1em !important;
+}
+.ImageGrid {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap
+}
+.card {
+    overflow: hidden;
+    transition: .3s ease-in-out;
+    margin: 10px;
+    border-radius: 8px;
+    background-color: #efefef;
+    padding: 1.4px;
+}
+.ImageInCard img {
+    padding: 0;
+    border-radius: 8px;
+    width:100%;
+    height:100%;
+    box-shadow: none !important;
+}
+.widgetPage {
+    color:black;
+    font-size:14px;
+}
+
+.showInfo {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap
+}
+.showInfo img {
+    padding: 0;
+    border-radius: 8px;
+    width:100%;
+    height:100%;
+    box-shadow: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .btn.active{
+        background: #544A7D;
+    }
+    input {
+        background: transparent;
+        color: var(--btn-default-color);
+    }
+    input:focus {
+        border: 2px solid tomato;
+    }
+    .card {background-color: #333;}
+    .widgetpage {
+        color:tomato;
+    }
+    .widgetpage:hover {
+        color:yellowgreen;
+    }
+    #粉 {
+        color: pink;
+    }
+    #红 {
+        color: tomato;
+    }
+    #橙 {
+        color: orange;
+    }
+    #黄 {
+        color: yellow;
+    }
+    #绿 {
+        color: yellowgreen;
+    }
+    #青 {
+        color: turquoise;
+    }
+    #蓝 {
+        color: lightblue;
+    }
+    #紫 {
+        color: violet;
+    }
+    
+    #棕 {
+        color: brown;
+    }
+    #白 {
+        color: white;
+    }
+    #黑 {
+        color: grey;
+    }
+
+}

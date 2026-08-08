@@ -1,0 +1,59 @@
+{% block style %}
+<link rel="stylesheet" href="/css/nikki.css">
+{% endblock %}
+{% block body %}
+<div class="nikki">
+  <div class="btn-toolbar" role="toolbar" aria-label="...">
+    <div class="btn-group tag" role="group" id="categories" aria-label="...">
+      <h3 class="post-title">部位</h2>
+    </div>
+    <div class="btn-group tag" role="group" id="types" aria-label="...">
+      <h3 class="post-title">版型</h2>
+    </div>
+    <div class="btn-group tag" role="group" id="styles" aria-label="...">
+      <h3 class="post-title">风格·一</h2>
+    </div>
+    <div class="btn-group tag" role="group" id="substyles" aria-label="...">
+      <h3 class="post-title">风格·二</h2>
+    </div>
+    <div class="btn-group tag" role="group" id="elements" aria-label="...">
+      <h3 class="post-title">元素</h2>
+    </div>
+    <div class="btn-group tag" role="group" id="colors" aria-label="...">
+      <h3 class="post-title">颜色</h2>
+    </div>
+    <div class="btn-group tag" role="group" id="gestures" aria-label="...">
+      <h3 class="post-title">特殊姿势</h2>
+    </div>
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" id="nameSearch" placeholder="名称查询">
+    <span class="input-group-btn">
+      <button type="button" class="btn btn-default" onclick='search.cleanTags()'>清空</button>
+      <button type="button" class="btn btn-default" onclick='search.getTagSearch()'>查询</button>
+      <button type="button" class="btn btn-default" onclick='search.getRandom()'>随机推荐</button>  
+    </span>
+  </div>
+  <h3 class="post-title">其他功能</h2>
+  <div class="input-group">
+    <input type="text" class="form-control" id="fullSearch" placeholder="全文查询">
+    <span class="input-group-btn">
+      <button class="btn btn-default" type="button" onclick="search.getFullSearch()">查询</button>
+    </span>
+    <input type="text" class="form-control" id="suitSearch" placeholder="套装查询">
+    <span class="input-group-btn">
+      <button class="btn btn-default" type="button" onclick="search.getSuitSearch()">查询</button>
+    </span>
+  </div>
+
+  <div class='resultCount'></div>
+  <div class="ImageGrid"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leancloud-storage@4.11.1/dist/av-min.js" ></script>
+<script src="/js/nikki.js" ></script>
+{% endblock %}
