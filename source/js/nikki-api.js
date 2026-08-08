@@ -2,7 +2,7 @@
   'use strict';
 
   const storageKey = 'blog-admin-session';
-  const base = String(global.BLOG_API_BASE || 'https://blog-api-mu-drab.vercel.app/api').replace(/\/$/, '');
+  const base = String(global.BLOG_API_BASE || 'https://blog-api-mu-drab.vercel.app').replace(/\/$/, '');
 
   async function request(path, options) {
     const init = Object.assign({ headers: {} }, options || {});
