@@ -1,4 +1,4 @@
-(function (global) {
+(function(global) {
   'use strict';
 
   const storageKey = 'blog-admin-session';
@@ -45,8 +45,7 @@
       return user;
     },
     async logout() {
-      try { await request('/logout', { method: 'POST' }); }
-      finally { localStorage.removeItem(storageKey); }
+      try { await request('/logout', { method: 'POST' }); } finally { localStorage.removeItem(storageKey); }
     },
     me() { return request('/users/me'); },
     hasSession() { return Boolean(localStorage.getItem(storageKey)); }

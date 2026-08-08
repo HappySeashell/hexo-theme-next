@@ -1,4 +1,4 @@
-(function (global) {
+(function(global) {
   'use strict';
   const api = global.NikkiApi;
   const state = { selected: null, taxonomy: {}, items: [] };
@@ -15,12 +15,12 @@
 
   function itemFromForm() {
     return {
-      wardrobeItem: Number($('nikki-wardrobe-item').value), name: $('nikki-name').value.trim(),
-      category: $('nikki-category').value.trim(), suit: $('nikki-suit').value.trim(), source: $('nikki-source').value.trim(),
-      star: Number($('nikki-star').value), gesture: $('nikki-gesture').checked,
-      types: values($('nikki-types').value), styles: values($('nikki-styles').value),
-      elements: values($('nikki-elements').value), colors: values($('nikki-colors').value),
-      remark: $('nikki-remark').value.trim()
+      wardrobeItem: Number($('nikki-wardrobe-item').value), name        : $('nikki-name').value.trim(),
+      category    : $('nikki-category').value.trim(), suit        : $('nikki-suit').value.trim(), source      : $('nikki-source').value.trim(),
+      star        : Number($('nikki-star').value), gesture     : $('nikki-gesture').checked,
+      types       : values($('nikki-types').value), styles      : values($('nikki-styles').value),
+      elements    : values($('nikki-elements').value), colors      : values($('nikki-colors').value),
+      remark      : $('nikki-remark').value.trim()
     };
   }
 
@@ -45,7 +45,7 @@
   }
 
   function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' })[char]);
   }
 
   function renderList() {
@@ -58,8 +58,8 @@
     message('正在读取服装…');
     try {
       const result = await api.adminItems({
-        q: $('nikki-admin-search').value.trim(), status: $('nikki-admin-filter').value,
-        includeDeleted: $('nikki-include-deleted').checked, limit: 50
+        q             : $('nikki-admin-search').value.trim(), status        : $('nikki-admin-filter').value,
+        includeDeleted: $('nikki-include-deleted').checked, limit         : 50
       });
       state.items = result.results;
       renderList();
@@ -116,18 +116,15 @@
   });
   $('nikki-delete').addEventListener('click', async () => {
     if (!state.selected || !confirm(`隐藏“${state.selected.name}”？记录和审计历史仍会保留。`)) return;
-    try { await api.deleteItem(state.selected.id); await loadItems(); fillForm(null); message('已隐藏，可勾选“包含已隐藏”后恢复。'); }
-    catch (error) { message(error.message, true); }
+    try { await api.deleteItem(state.selected.id); await loadItems(); fillForm(null); message('已隐藏，可勾选“包含已隐藏”后恢复。'); } catch (error) { message(error.message, true); }
   });
   $('nikki-restore').addEventListener('click', async () => {
     if (!state.selected) return;
-    try { await api.restoreItem(state.selected.id); await loadItems(); fillForm(null); message('已恢复。'); }
-    catch (error) { message(error.message, true); }
+    try { await api.restoreItem(state.selected.id); await loadItems(); fillForm(null); message('已恢复。'); } catch (error) { message(error.message, true); }
   });
 
   (async () => {
     if (!api.hasSession()) return;
-    try { await api.me(); await enterAdmin(); }
-    catch { localStorage.removeItem('blog-admin-session'); }
+    try { await api.me(); await enterAdmin(); } catch { localStorage.removeItem('blog-admin-session'); }
   })();
 })(window);

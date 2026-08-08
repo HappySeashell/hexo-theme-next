@@ -1,23 +1,19 @@
-var imgDataPath = "/album/photos.json"; //图片名称高宽信息json文件路径
-var imgPath = "https://cdn.jsdelivr.net/gh/HappySeashell/photos/"; //图片访问路径
+var imgDataPath = '/album/photos.json'; //图片名称高宽信息json文件路径
+var imgPath = 'https://cdn.jsdelivr.net/gh/HappySeashell/photos/'; //图片访问路径
 var imgMaxNum = 10; //图片显示数量
 
-var windowWidth =
-  window.innerWidth ||
-  document.documentElement.clientWidth ||
-  document.body.clientWidth;
-if (windowWidth < 768) {
-  var imageWidth = 130; //图片显示宽度(手机端)
-} else {
-  var imageWidth = 230; //图片显示宽度
-}
+var windowWidth
+  = window.innerWidth
+  || document.documentElement.clientWidth
+  || document.body.clientWidth;
+var imageWidth = windowWidth < 768 ? 130 : 230; //图片显示宽度
 
 const photo = {
-  page: 1,
+  page  : 1,
   offset: imgMaxNum,
-  init: function () {
+  init() {
     var that = this;
-    $.getJSON(imgDataPath, function (data) {
+    $.getJSON(imgDataPath, function(data) {
       that.render(that.page, data);
       that.eventListen(data);
     });
@@ -30,12 +26,12 @@ const photo = {
       name,
       imgPath,
       imgName,
-      imgNameWithPattern,
+      imgNameWithPattern
     } = options;
     const htmlEle = `<div class="card lozad" style="width:${imageWidth}px">
                   <div class="ImageInCard" style="height:${
-                    (imageWidth * imageY) / imageX
-                  }px">
+  (imageWidth * imageY) / imageX
+}px">
                     <a data-fancybox="gallery" href="${imgPath}${name}/${imgNameWithPattern}"
                           data-caption="${imgName}" title="${imgName}">
                             <img  class="lazyload" data-src="${imgPath}${name}/${imgNameWithPattern}"
@@ -47,43 +43,42 @@ const photo = {
                 </div>`;
     return htmlEle;
   },
-  render: function(page, data = []) {
+  render(page, data = []) {
     this.data = data;
     var begin = (page - 1) * this.offset;
     var end = page * this.offset;
     if (!data.length) return;
-    var html,
-      imgNameWithPattern,
-      imgName,
-      imageSize,
-      imageX,
-      imageY,
-      li = "";
+    var imgNameWithPattern,
+        imgName,
+        imageSize,
+        imageX,
+        imageY;
+    var li = '';
 
-    let liHtml = "";
-    let contentHtml = "";
+    let liHtml = '';
+    let contentHtml = '';
     data.forEach((item, index) => {
-      const activeClass = index === 0 ? "active" : "";
+      const activeClass = index === 0 ? 'active' : '';
       liHtml += `<li class="nav-item" role="presentation">
           <a class="nav-link photo-tab ${activeClass}" id="home-tab" photo-uuid="${item.name}" data-toggle="tab" href="#${item.name}"  role="tab" aria-controls="${item.name}" aria-selected="true">${item.name}</a>
         </li>`;
     });
     const [initData = {}] = data;
-    const { children = [],name } = initData;
-    children.slice(begin,end).forEach((item, index) => {
-      imgNameWithPattern = item.split(" ")[1];
-      imgName = imgNameWithPattern.split(".")[0];
-      imageSize = item.split(" ")[0];
-      imageX = imageSize.split(".")[0];
-      imageY = imageSize.split(".")[1];
-      let imgOptions = {
+    const { children = [], name } = initData;
+    children.slice(begin, end).forEach(item => {
+      imgNameWithPattern = item.split(' ')[1];
+      imgName = imgNameWithPattern.split('.')[0];
+      imageSize = item.split(' ')[0];
+      imageX = imageSize.split('.')[0];
+      imageY = imageSize.split('.')[1];
+      const imgOptions = {
         imageWidth,
         imageX,
         imageY,
         name,
         imgName,
         imgPath,
-        imgNameWithPattern,
+        imgNameWithPattern
       };
       li += this.constructHtml(imgOptions);
     });
@@ -92,101 +87,100 @@ const photo = {
     const ulHtml = `<ul class="nav nav-tabs" id="myTab" role="tablist">${liHtml}</ul>`;
     const tabContent = `<div class="tab-content" id="myTabContent">${contentHtml}</div>`;
 
-    $("#imageTab").append(ulHtml);
-    $(".ImageGrid").append(tabContent);
+    $('#imageTab').append(ulHtml);
+    $('.ImageGrid').append(tabContent);
     this.minigrid();
   },
-  eventListen: function (data) {
-    let self = this;
-    var html,
-      imgNameWithPattern,
-      imgName,
-      imageSize,
-      imageX,
-      imageY,
-      li = "";
+  eventListen(data) {
+    const self = this;
+    var imgNameWithPattern,
+        imgName,
+        imageSize,
+        imageX,
+        imageY,
+        srollH;
     var page = self.page;
     var pagenew = page;
     var begin = (page - 1) * self.offset;
     var end = page * self.offset;
     var beginnew = begin;
     var endnew = end;
-    var srollH,domH = 0; //滚动高度
+    var domH = 0; //滚动高度
     var sheight = $(window).height(); //浏览器可视高度
-    $('a[data-toggle="tab"]').on("shown.bs.tab", function (e) {
-      $(".ImageGrid").empty();
-      const selectId = $(e.target).attr("photo-uuid");
-      const selectedData = data.find((data) => data.name === selectId) || {};
-      const { children,name } = selectedData;
-      let li = "";
-      children.slice(begin,end).forEach((item, index) => {
-        imgNameWithPattern = item.split(" ")[1];
-        imgName = imgNameWithPattern.split(".")[0];
-        imageSize = item.split(" ")[0];
-        imageX = imageSize.split(".")[0];
-        imageY = imageSize.split(".")[1];
-        let imgOptions = {
+    $('a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
+      $('.ImageGrid').empty();
+      const selectId = $(e.target).attr('photo-uuid');
+      const selectedData = data.find(data => data.name === selectId) || {};
+      const { children, name } = selectedData;
+      let li = '';
+      children.slice(begin, end).forEach(item => {
+        imgNameWithPattern = item.split(' ')[1];
+        imgName = imgNameWithPattern.split('.')[0];
+        imageSize = item.split(' ')[0];
+        imageX = imageSize.split('.')[0];
+        imageY = imageSize.split('.')[1];
+        const imgOptions = {
           imageWidth,
           imageX,
           imageY,
           name,
           imgName,
           imgPath,
-          imgNameWithPattern,
+          imgNameWithPattern
         };
         li += self.constructHtml(imgOptions);
       });
-      $(".ImageGrid").append(li);
+      $('.ImageGrid').append(li);
       self.minigrid();
     });
     $(window).scroll(function() {
       srollH = $(window).scrollTop(); //滚动条高度
       domH = $(document).height(); //获取文档高度
       if (sheight + srollH + 50 > domH) {
-          pagenew++;
-          beginnew = (pagenew - 1) * self.offset;
-          endnew = pagenew * self.offset;
-          const shownId = $('a[class="nav-link photo-tab active"]').attr("photo-uuid");
-          const shownData = data.find((data) => data.name === shownId) || {};
-          const { children,name } = shownData;
-          let li = "";
-          children.slice(beginnew,endnew).forEach((item, index) => {
-            imgNameWithPattern = item.split(" ")[1];
-            imgName = imgNameWithPattern.split(".")[0];
-            imageSize = item.split(" ")[0];
-            imageX = imageSize.split(".")[0];
-            imageY = imageSize.split(".")[1];
-            let imgOptions = {
-              imageWidth,
-              imageX,
-              imageY,
-              name,
-              imgName,
-              imgPath,
-              imgNameWithPattern,
-            };
-            li += self.constructHtml(imgOptions);
-          });
-          $(".ImageGrid").append(li);
-          self.minigrid();
-          $('a[data-toggle="tab"]').on("shown.bs.tab", function () {
-            pagenew = page;
-            beginnew = begin;
-            endnew = end;
-          });
+        pagenew++;
+        beginnew = (pagenew - 1) * self.offset;
+        endnew = pagenew * self.offset;
+        const shownId = $('a[class="nav-link photo-tab active"]').attr('photo-uuid');
+        const shownData = data.find(data => data.name === shownId) || {};
+        const { children, name } = shownData;
+        let li = '';
+        children.slice(beginnew, endnew).forEach(item => {
+          imgNameWithPattern = item.split(' ')[1];
+          imgName = imgNameWithPattern.split('.')[0];
+          imageSize = item.split(' ')[0];
+          imageX = imageSize.split('.')[0];
+          imageY = imageSize.split('.')[1];
+          const imgOptions = {
+            imageWidth,
+            imageX,
+            imageY,
+            name,
+            imgName,
+            imgPath,
+            imgNameWithPattern
+          };
+          li += self.constructHtml(imgOptions);
+        });
+        $('.ImageGrid').append(li);
+        self.minigrid();
+        $('a[data-toggle="tab"]').on('shown.bs.tab', function() {
+          pagenew = page;
+          beginnew = begin;
+          endnew = end;
+        });
       }
-    }); 
+    });
   },
-  minigrid: function () {
-    var grid = new Minigrid({
-      container: ".ImageGrid",
-      item: ".card",
-      gutter: 12,
+  minigrid() {
+    var grid = new window.Minigrid({
+      container: '.ImageGrid',
+      item     : '.card',
+      gutter   : 12
     });
     grid.mount();
-    $(window).resize(function () {
+    $(window).resize(function() {
       grid.mount();
     });
-  },
+  }
 };
 photo.init();
