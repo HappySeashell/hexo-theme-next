@@ -2,17 +2,22 @@
   'use strict';
 
   const storageKey = 'blog-admin-session';
+  global.localStorage.removeItem(storageKey);
   const base = String(global.BLOG_API_BASE || 'https://blog-api-mu-drab.vercel.app').replace(/\/$/, '');
 
   async function request(path, options) {
     const init = Object.assign({ headers: {} }, options || {});
-    const token = global.localStorage && localStorage.getItem(storageKey);
+    const privatePath = path.startsWith('/admin/') || path === '/users/me' || path === '/logout';
+    const token = privatePath && sessionStorage.getItem(storageKey);
     if (token) init.headers.Authorization = `Bearer ${token}`;
     if (init.body && typeof init.body !== 'string') {
       init.headers['Content-Type'] = 'application/json';
       init.body = JSON.stringify(init.body);
     }
     const response = await fetch(`${base}/api${path}`, init);
+    if (response.status === 401 && token && token === sessionStorage.getItem(storageKey)) {
+      sessionStorage.removeItem(storageKey);
+    }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.error || `请求失败（${response.status}）`);
     return payload;
@@ -41,13 +46,13 @@
     history(id) { return request(`/admin/nikki/items/${encodeURIComponent(id)}/history`); },
     async login(username, password) {
       const user = await request('/login', { method: 'POST', body: { username, password } });
-      localStorage.setItem(storageKey, user.sessionToken);
+      sessionStorage.setItem(storageKey, user.sessionToken);
       return user;
     },
     async logout() {
-      try { await request('/logout', { method: 'POST' }); } finally { localStorage.removeItem(storageKey); }
+      try { await request('/logout', { method: 'POST' }); } finally { sessionStorage.removeItem(storageKey); }
     },
     me() { return request('/users/me'); },
-    hasSession() { return Boolean(localStorage.getItem(storageKey)); }
+    hasSession() { return Boolean(sessionStorage.getItem(storageKey)); }
   };
 })(window);

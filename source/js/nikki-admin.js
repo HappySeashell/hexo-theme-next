@@ -94,7 +94,14 @@
       await enterAdmin();
     } catch (error) { message(error.message, true); }
   });
-  $('nikki-logout').addEventListener('click', async () => { await api.logout(); location.reload(); });
+  $('nikki-logout').addEventListener('click', async () => {
+    try {
+      await api.logout();
+    } catch {
+      window.alert('本标签页已退出，但未能确认服务器已撤销会话。');
+    }
+    location.reload();
+  });
   $('nikki-admin-query').addEventListener('click', loadItems);
   $('nikki-new').addEventListener('click', () => fillForm(null));
   $('nikki-admin-results').addEventListener('click', event => {
@@ -125,6 +132,6 @@
 
   (async () => {
     if (!api.hasSession()) return;
-    try { await api.me(); await enterAdmin(); } catch { localStorage.removeItem('blog-admin-session'); }
+    try { await api.me(); await enterAdmin(); } catch (error) { message(error.message, true); }
   })();
 })(window);
